@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — .WCollections</title>
+<link rel="icon" href="/img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Login screen -->
+<div id="login-screen">
+  <div class="loginbox">
+    <div class="logo" style="justify-content:center;margin-bottom:8px"><span class="dot-seal">.</span>WCollections</div>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:24px">Admin Panel</p>
+    <form id="login-form">
+      <div class="field"><label>Username</label><input type="text" id="li-user" required></div>
+      <div class="field"><label>Password</label><input type="password" id="li-pass" required></div>
+      <button class="btn btn-gold btn-block" type="submit">Log In</button>
+      <p id="login-error" style="color:#b5502f;font-size:13px;margin-top:12px;display:none"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Admin dashboard -->
+<div class="admin-shell" id="admin-shell" style="display:none">
+  <aside class="admin-side">
+    <div class="logo" style="font-size:20px;margin-bottom:24px;padding:0 12px"><span class="dot-seal">.</span>WCollections</div>
+    <a href="#products" class="tab-link active" data-tab="products">Products</a>
+    <a href="#orders" class="tab-link" data-tab="orders">Orders</a>
+    <a href="#import" class="tab-link" data-tab="import">Import CSV</a>
+    <a href="#" onclick="logout();return false" style="margin-top:20px;color:#b5502f">Log Out</a>
+    <a href="/index.html" target="_blank" style="color:var(--muted)">View Store ↗</a>
+  </aside>
+
+  <main class="admin-main">
+    <!-- Products tab -->
+    <section id="tab-products">
+      <div class="sectionhead" style="margin-bottom:20px">
+        <h2 style="font-family:var(--serif);font-size:26px;margin:0">Products</h2>
+        <button class="btn btn-gold" onclick="openProductModal()">+ Add Product</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+          <tbody id="products-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders tab -->
+    <section id="tab-orders" style="display:none">
+      <h2 style="font-family:var(--serif);font-size:26px;margin:0 0 20px">Orders</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th>Fulfilment</th></tr></thead>
+          <tbody id="orders-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CSV import tab -->
+    <section id="tab-import" style="display:none;max-width:560px">
+      <h2 style="font-family:var(--serif);font-size:26px;margin:0 0 12px">Bulk Import (CSV)</h2>
+      <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px">
+        Columns: <code>name,sku,brand,category,price,compareAtPrice,description,stock,featured,sale</code>.
+        <a href="/sample-products.csv" style="color:var(--gold)" download>Download a sample CSV</a>.
+      </p>
+      <textarea id="csv-input" rows="10" style="width:100%;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:12px;border-radius:4px;font-family:monospace;font-size:12.5px" placeholder="Paste CSV content here, or use the file picker below"></textarea>
+      <input type="file" id="csv-file" accept=".csv" style="margin-top:12px">
+      <button class="btn btn-gold" style="margin-top:16px" onclick="importCsv()">Import</button>
+      <p id="import-result" style="margin-top:12px;font-size:13.5px"></p>
+    </section>
+  </main>
+</div>
+
+<!-- Product add/edit modal -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal">
+    <h3 style="font-family:var(--serif);margin-top:0" id="modal-title">Add Product</h3>
+    <form id="product-form">
+      <input type="hidden" id="pf-id">
+      <div class="field"><label>Name</label><input type="text" id="pf-name" required></div>
+      <div class="grid-2">
+        <div class="field"><label>SKU</label><input type="text" id="pf-sku"></div>
+        <div class="field"><label>Category</label>
+          <select id="pf-category"><option value="men">Men</option><option value="women">Women</option></select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Price (PKR)</label><input type="number" id="pf-price" required></div>
+        <div class="field"><label>Compare-at Price</label><input type="number" id="pf-compare"></div>
+      </div>
+      <div class="field"><label>Description</label><textarea id="pf-desc" rows="3"></textarea></div>
+      <div class="grid-2">
+        <div class="field"><label>Stock</label><input type="number" id="pf-stock" value="0"></div>
+        <div class="field"><label>Flags</label>
+          <div style="display:flex;gap:14px;align-items:center;padding-top:10px;font-size:13px">
+            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pf-featured"> Featured</label>
+            <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pf-sale"> On Sale</label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Product Image</label>
+        <input type="file" id="pf-image" accept="image/*">
+        <div id="pf-image-preview" style="margin-top:8px"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <button class="btn btn-gold" type="submit">Save Product</button>
+        <button class="btn btn-outline" type="button" onclick="closeProductModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/shared.js"></script>
+<script src="/js/data-store.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

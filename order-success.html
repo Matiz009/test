@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — .WCollections</title>
+<link rel="icon" href="/img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="wc-header"></div>
+
+<section class="section container" style="text-align:center;max-width:560px">
+  <div id="status-icon" style="font-size:52px;color:var(--gold)">⌚</div>
+  <h2 style="font-family:var(--serif);font-size:34px" id="status-title">Loading your order...</h2>
+  <p style="color:var(--muted)" id="status-detail"></p>
+  <div class="summary-card" style="text-align:left;margin-top:26px" id="order-box"></div>
+  <a class="btn btn-outline" href="/index.html" style="margin-top:26px">Continue Shopping</a>
+</section>
+
+<div id="wc-footer"></div>
+
+<script src="/js/data-store.js"></script>
+<script src="/js/shared.js"></script>
+<script>
+async function loadOrder() {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('orderId');
+  if (!orderId) {
+    document.getElementById('status-title').textContent = 'No order found';
+    return;
+  }
+  try {
+    const order = getOrderById(orderId);
+    if (!order) throw new Error('Order not found');
+
+    const paid = order.paymentStatus === 'paid';
+    const cod = order.paymentMethod === 'cod';
+    document.getElementById('status-title').textContent = (paid || cod) ? 'Order confirmed!' : 'Payment pending';
+    document.getElementById('status-detail').textContent = cod
+      ? "Thanks! We'll call you shortly to confirm and ship your order."
+      : (paid ? 'Payment received — your order is being prepared.' : 'We could not confirm your payment yet.');
+
+    document.getElementById('order-box').innerHTML = `
+      <div class="summary-line"><span>Order ID</span><strong>${order.id}</strong></div>
+      <div class="summary-line"><span>Payment Method</span><span style="text-transform:capitalize">${order.paymentMethod}</span></div>
+      <div class="summary-line"><span>Status</span><span class="pill ${order.paymentStatus}">${order.paymentStatus.replace('-', ' ')}</span></div>
+      <div class="summary-line total"><span>Total</span><span>${money(order.total)}</span></div>
+    `;
+  } catch (err) {
+    document.getElementById('status-title').textContent = "Couldn't find that order";
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  renderHeader();
+  renderFooter();
+  loadOrder();
+});
+</script>
+</body>
+</html>

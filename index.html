@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>.WCollections — Luxury Watches, Pakistan Wide Delivery</title>
+<meta name="description" content="Shop luxury watches for him and her at .WCollections. Pakistan-wide delivery. Pay via COD, JazzCash, Easypaisa or Card.">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="wc-header"></div>
+
+<section class="hero">
+  <div class="container">
+    <svg class="watchmark" viewBox="0 0 120 120">
+      <circle class="bezel" cx="60" cy="60" r="52"></circle>
+      <circle class="face" cx="60" cy="60" r="44"></circle>
+      <line class="hand hr" x1="60" y1="60" x2="60" y2="34"></line>
+      <line class="hand" x1="60" y1="60" x2="86" y2="60"></line>
+      <circle cx="60" cy="60" r="3" fill="var(--gold)"></circle>
+    </svg>
+    <div class="hero-eyebrow">Wear time. Define style.</div>
+    <h1>TIMELESS<br>BY DESIGN.</h1>
+    <p>Luxury watches curated for people who believe every second should look exceptional. Proudly serving customers across Pakistan.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#shop">Shop Watches</a>
+      <a class="btn btn-outline" href="#collections">Explore Collections</a>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="collections">
+  <div class="sectionhead">
+    <div><div class="eyebrow">Explore</div><h2>Collections</h2></div>
+  </div>
+  <div class="categories">
+    <a class="cat" href="#shop" data-cat="men"><div><h3>For Him</h3><span>Bold, precise, built to last</span></div></a>
+    <a class="cat" href="#shop" data-cat="women"><div><h3>For Her</h3><span>Elegant lines, refined detail</span></div></a>
+    <a class="cat" href="#shop" data-cat="all"><div><h3>Signature</h3><span>The pieces that define us</span></div></a>
+  </div>
+</section>
+
+<section class="section container" id="shop">
+  <div class="sectionhead">
+    <div><div class="eyebrow">The Edit</div><h2>Featured Watches</h2></div>
+  </div>
+  <div class="toolbar">
+    <div class="filters" id="wc-filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="men">Men</button>
+      <button class="chip" data-filter="women">Women</button>
+      <button class="chip" data-filter="sale">Sale</button>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div class="searchbox">
+        <span>⌕</span>
+        <input type="text" id="wc-search" placeholder="Search watches...">
+      </div>
+      <select class="select" id="wc-sort">
+        <option value="default">Sort: Featured</option>
+        <option value="price_low">Price: Low to High</option>
+        <option value="price_high">Price: High to Low</option>
+        <option value="newest">Newest</option>
+      </select>
+    </div>
+  </div>
+  <div class="products" id="wc-products">
+    <div class="skeleton" style="aspect-ratio:1/1.3;grid-column:span 1"></div>
+    <div class="skeleton" style="aspect-ratio:1/1.3;grid-column:span 1"></div>
+    <div class="skeleton" style="aspect-ratio:1/1.3;grid-column:span 1"></div>
+    <div class="skeleton" style="aspect-ratio:1/1.3;grid-column:span 1"></div>
+  </div>
+</section>
+
+<section class="section container" id="sale">
+  <div class="banner">
+    <div class="eyebrow">Limited Offer</div>
+    <h2>Luxury, without compromise.</h2>
+    <p style="color:var(--muted);max-width:480px;margin:0 auto 20px">Free delivery on orders above PKR 5,000. Standard delivery PKR 250, 3–5 business days nationwide.</p>
+    <a class="btn btn-gold" href="#shop">Discover the Edit</a>
+  </div>
+</section>
+
+<section class="container" style="padding-bottom:20px">
+  <div class="features">
+    <div class="feature"><strong>Pakistan Wide</strong><span>Delivery to every major city</span></div>
+    <div class="feature"><strong>3–5 Days</strong><span>Estimated delivery time</span></div>
+    <div class="feature"><strong>Secure Payments</strong><span>COD, JazzCash, Easypaisa & Card</span></div>
+    <div class="feature"><strong>WhatsApp Orders</strong><span>Quick support & ordering</span></div>
+  </div>
+</section>
+
+<div id="wc-footer"></div>
+
+<script src="/js/shared.js"></script>
+<script src="/js/data-store.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
